@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.spark-canvas/
+.vv-canvas/
+releases/
+coverage/
+*.tsbuildinfo
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key

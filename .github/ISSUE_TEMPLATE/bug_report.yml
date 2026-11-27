@@ -1,0 +1,64 @@
+name: Bug report
+description: Report a problem you can reproduce.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please search [existing issues](https://github.com/exaspark-ai/spark-canvas/issues) first, and leave out credentials, private designs, personal paths and logs with user content.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: The smallest steps that show the problem, ideally with the bundled example canvas or a minimal synthetic one.
+      placeholder: |
+        1. Open the starter canvas
+        2. Select …
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Spark Canvas version
+      description: The version in package.json, or the commit you built from.
+      placeholder: "0.1.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: How do you run Spark Canvas?
+      options:
+        - macOS app
+        - Windows app
+        - From source (npm start or npm run dev)
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, browser, and Node.js version when you run from source.
+      placeholder: "macOS 15.6, Chrome 142, Node.js 24.22.1"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Optional. The macOS app logs to ~/Library/Logs/Spark Canvas.log. Remove anything private before pasting.
+      render: text

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Spark Canvas Design Systems"
+  short_description: "Build and apply design tokens and components"
+  default_prompt: "Use $design-system to check, compile and apply this canvas's design system, then use its components on the artboards."
+policy:
+  allow_implicit_invocation: true

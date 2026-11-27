@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.daily{--bg:#fafafa;--card:#ffffff;--fg:#09090b;--fg-2:rgba(9,9,11,.62);--fg-3:rgba(9,9,11,.42);--fill:rgba(9,9,11,.045);--ink:#09090b;--ink-fg:#ffffff;--done:#6366f1;--aura-1:rgba(79,109,255,.16);--aura-2:rgba(124,200,255,.22);--aura-3:rgba(111,227,200,.20)}
+.daily[data-theme="dark"]{--bg:#09090b;--card:#151518;--fg:#fafafa;--fg-2:rgba(250,250,250,.64);--fg-3:rgba(250,250,250,.40);--fill:rgba(255,255,255,.06);--ink:#fafafa;--ink-fg:#09090b;--aura-1:rgba(79,109,255,.26);--aura-2:rgba(124,200,255,.13);--aura-3:rgba(111,227,200,.11)}
+.daily-focus{background:radial-gradient(260px 150px at 20% 0%,var(--aura-2),transparent 70%),radial-gradient(260px 160px at 90% 20%,var(--aura-3),transparent 70%),radial-gradient(320px 200px at 50% 110%,var(--aura-1),transparent 72%),var(--card)}
+.daily button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<main class="daily" data-theme="{{theme}}" style="width: 390px; height: 760px; box-sizing: border-box; overflow: hidden; padding: 26px 24px 24px; background: var(--bg); color: var(--fg); font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif">
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <span style="color: var(--fg-3); font-size: 12px; font-weight: 600; letter-spacing: 0.06em">MY DAILY SPACE</span>
+    <span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #7cc8ff, #4f6dff 55%, #6fe3c8)"></span>
+  </div>
+  <h1 style="margin: 40px 0 10px; font-size: 32px; line-height: 1.12; font-weight: 600; letter-spacing: -0.035em">Take it slow.<br>You will still go far.</h1>
+  <p style="margin: 0; color: var(--fg-2); font-size: 14px; line-height: 1.55">Make a little time for what matters. Start today with one small idea.</p>
+  <section class="daily-focus" style="margin-top: 26px; padding: 22px; border-radius: 22px; box-shadow: 0 0 0 1px var(--fill)">
+    <span style="color: var(--fg-3); font-size: 12px; font-weight: 500">Today’s focus</span>
+    <h2 style="margin: 12px 0 8px; font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em">Finish your first design of your own.</h2>
+    <p style="margin: 0 0 18px; color: var(--fg-2); font-size: 13px; line-height: 1.55">No need to get it right at once. Put the picture in your head here first.</p>
+    <button type="button" onClick="{{toggleStart}}" style="{{startStyle}}">{{startLabel}}</button>
+  </section>
+  <section style="margin-top: 26px">
+    <h2 style="margin: 0 0 8px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em">Three small things</h2>
+    <sc-for list="{{items}}" as="item" hint-placeholder-count="3">
+      <button type="button" onClick="{{item.toggle}}" aria-pressed="{{item.done}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; margin: 2px 0 0; padding: 0 12px; border: 0; border-radius: 14px; background: var(--fill); color: var(--fg); font-size: 14px; text-align: left">
+        <span aria-hidden="true" style="{{item.markStyle}}"></span>
+        <span style="{{item.labelStyle}}">{{item.label}}</span>
+        <small style="margin-left: auto; color: var(--fg-3); font-size: 12px; font-variant-numeric: tabular-nums">{{item.minutes}}</small>
+      </button>
+    </sc-for>
+  </section>
+  <p style="margin: 22px 0 0; color: var(--fg-3); font-size: 12px; text-align: center">Little by little, ideas become work.</p>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const started = !!this.state.started;
+    const done = this.state.done || {};
+    const list = [
+      { id: 'idea', label: 'Write down a new idea', minutes: '5 min' },
+      { id: 'page', label: 'Sketch one page', minutes: '20 min' },
+      { id: 'share', label: 'Share what you made', minutes: '10 min' }
+    ];
+    return {
+      theme: this.props.theme === 'dark' ? 'dark' : 'light',
+      startLabel: started ? 'Started today' : 'Start today →',
+      startStyle: 'height: 44px; padding: 0 20px; border: 0; border-radius: 999px; font-size: 14px; font-weight: 600; ' + (started ? 'background: var(--fill); color: var(--fg-2)' : 'background: var(--ink); color: var(--ink-fg)'),
+      toggleStart: () => this.setState({ started: !started }),
+      items: list.map((item) => {
+        const isDone = !!done[item.id];
+        return {
+          label: item.label,
+          minutes: item.minutes,
+          done: isDone ? 'true' : 'false',
+          markStyle: 'flex: none; width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; ' + (isDone ? 'background: var(--done); box-shadow: inset 0 0 0 5px var(--card)' : 'box-shadow: inset 0 0 0 1.5px var(--fg-3)'),
+          labelStyle: isDone ? 'color: var(--fg-3); text-decoration: line-through' : '',
+          toggle: () => this.setState({ done: Object.assign({}, done, { [item.id]: !isDone }) })
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

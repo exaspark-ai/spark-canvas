@@ -1,0 +1,72 @@
+/* Settings: the workspace's settings dialog. Glass, 20px corners; the sections as a segmented control beside the round
+   close; setting rows apart by space (name and one quiet line on the left, the control on the right); no lines. */
+.canvas-settings{width:min(680px,calc(100% - 32px));max-height:calc(100dvh - 48px);padding:0;border:0;border-radius:20px;background:var(--sc-dialog);-webkit-backdrop-filter:var(--sc-blur);backdrop-filter:var(--sc-blur);color:var(--sc-text);box-shadow:var(--sc-glass);font-size:13px}
+.canvas-settings[open]{display:flex;flex-direction:column}
+.canvas-settings::backdrop{background:var(--sc-scrim);backdrop-filter:blur(2px)}
+.canvas-settings button,.canvas-settings select{color:inherit;font:inherit}
+.canvas-settings button{border:0;background:transparent;border-radius:10px;cursor:pointer}
+.canvas-settings :is(button,select,input,[tabindex]):focus-visible{outline:2px solid var(--sc-text-3);outline-offset:2px}
+
+.canvas-settings-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 18px 6px 22px;flex:none}
+.canvas-settings-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.canvas-settings-nav{display:flex;gap:2px;min-width:0;padding:3px;border-radius:12px;background:var(--sc-fill);overflow-x:auto;scrollbar-width:none}
+.canvas-settings-nav::-webkit-scrollbar{display:none}
+.canvas-settings-nav button{flex:none;height:28px;padding:0 12px;border-radius:9px;color:var(--sc-text-2);font-size:12.5px;font-weight:500;white-space:nowrap}
+.canvas-settings-nav button:hover{color:var(--sc-text)}
+.canvas-settings-nav button[aria-selected=true]{background:var(--sc-seg-on);color:var(--sc-text);box-shadow:var(--sc-seg-on-shadow)}
+.canvas-settings-close{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:999px!important;color:var(--sc-text-3)}
+.canvas-settings-close:hover{background:var(--sc-fill-2);color:var(--sc-text)}
+
+.canvas-settings-body{display:flex;min-height:0;min-width:0;overflow:auto}
+.canvas-settings-panel{flex:1;min-width:0;padding:12px 12px 14px;outline:none}
+
+.canvas-settings-row{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:60px;padding:10px;border-radius:12px}
+.canvas-settings-row>span{min-width:0;display:flex;flex-direction:column;gap:3px}
+.canvas-settings-row strong{font-size:13px;font-weight:500}
+.canvas-settings-row small{color:var(--sc-text-3);font-size:12px;line-height:1.45}
+.canvas-settings-row select{appearance:none;-webkit-appearance:none;flex:none;width:150px;max-width:42%;height:32px;padding:0 30px 0 12px;border:0;border-radius:10px;background:var(--sc-fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6l6 -6'/%3E%3C/svg%3E") no-repeat right 10px center;font-size:12.5px;font-weight:500;cursor:pointer}
+.canvas-settings-row select:hover{background-color:var(--sc-fill-2)}
+.canvas-settings-row select option{background:var(--sc-base);color:var(--sc-text)}
+
+/* A switch: a fill track, indigo when on. */
+.canvas-settings-row input[role=switch]{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:36px;height:22px;margin:0;border:0;border-radius:999px;background:var(--sc-fill-2);cursor:pointer;transition:background .15s}
+.canvas-settings-row input[role=switch]::before{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--sc-text-2);transition:transform .15s,background .15s}
+.canvas-settings-row input[role=switch]:checked{background:var(--sc-accent)}
+.canvas-settings-row input[role=switch]:checked::before{background:#ffffff;transform:translateX(14px)}
+.canvas-settings-row input[role=switch]:focus-visible{outline:2px solid var(--sc-text-3);outline-offset:3px}
+
+.canvas-settings-tip{margin:8px 10px 0;padding:10px 12px;border-radius:12px;background:var(--sc-well);color:var(--sc-text-3);font-size:12px;line-height:1.6}
+.canvas-settings-shortcuts{display:flex;flex-direction:column;gap:2px;margin:0}
+.canvas-settings-shortcuts>div{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:0 10px;border-radius:10px;font-size:13px}
+.canvas-settings-shortcuts>div:hover{background:var(--sc-fill)}
+.canvas-settings-shortcuts dd{margin:0;text-align:right}
+.canvas-settings-shortcuts kbd{display:inline-block;padding:3px 7px;border-radius:7px;background:var(--sc-fill);color:var(--sc-text-2);font:500 11.5px/1.3 var(--sc-font)}
+
+.canvas-settings-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:4px 22px 20px;flex:none}
+.canvas-settings-footer span{color:var(--sc-text-3);font-size:12px;line-height:1.5}
+.canvas-settings-footer button{flex:none;height:32px;padding:0 14px;background:var(--sc-fill)!important;font-size:13px;font-weight:500}
+.canvas-settings-footer button:hover{background:var(--sc-fill-2)!important}
+
+@media(prefers-reduced-motion:reduce){.canvas-settings-row input[role=switch],.canvas-settings-row input[role=switch]::before{transition:none}}
+@media(max-width:560px){
+  .canvas-settings{width:calc(100% - 20px);max-height:calc(100dvh - 24px);border-radius:18px}
+  .canvas-settings-header{padding:14px 12px 4px 14px;gap:8px}
+  .canvas-settings-nav button{padding:0 9px;font-size:12px}
+  .canvas-settings-panel{padding:8px 6px 10px}
+  .canvas-settings-row{gap:12px}
+  .canvas-settings-footer{padding:4px 14px 14px;gap:8px}
+}
+.canvas-settings{margin-top:16.6vh}
+.canvas-settings-panel{padding:18px 18px 22px}
+.canvas-settings-reset{display:flex;align-items:center;gap:12px;margin:18px 0 0 10px}
+.canvas-settings-reset button{height:32px;padding:0 14px;background:var(--sc-fill)!important;font-size:13px;font-weight:500}
+.canvas-settings-reset button:hover{background:var(--sc-fill-2)!important}
+.canvas-settings-reset span{color:var(--sc-text-3);font-size:12px}
+
+/* Settings › Sync; Advanced holds the Git words. */
+.canvas-settings-section-label{margin:18px 10px 4px;font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--sc-text-3)}
+.canvas-settings-row code{padding:3px 9px;border-radius:999px;background:var(--sc-fill);font:500 12px/18px var(--sc-mono);color:var(--sc-text)}
+.canvas-settings .canvas-settings-action{border:0;cursor:pointer;height:30px;padding:0 14px;border-radius:999px;background:var(--sc-fill);color:var(--sc-text);font-size:13px;font-weight:500}
+.canvas-settings .canvas-settings-action:hover{background:var(--sc-fill-2)}
+.canvas-settings-action:disabled{opacity:.55}
+.canvas-settings-action:focus-visible{outline:2px solid var(--sc-accent);outline-offset:2px}

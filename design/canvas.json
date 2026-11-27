@@ -1,0 +1,40 @@
+{
+  "v": 3,
+  "title": "Starter canvas",
+  "pages": [
+    {
+      "id": "starter",
+      "name": "Getting started"
+    }
+  ],
+  "launch": {
+    "view": "canvas",
+    "page": "starter"
+  },
+  "boards": {
+    "Welcome.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 960,
+      "h": 640,
+      "title": "Welcome · Desktop",
+      "page": "starter",
+      "background": "#ffffff"
+    },
+    "Mobile.dc.html": {
+      "x": 1040,
+      "y": 0,
+      "w": 390,
+      "h": 760,
+      "title": "Daily · Phone",
+      "page": "starter",
+      "is_interactive": true,
+      "background": "#fafafa"
+    }
+  },
+  "order": [
+    "Welcome.dc.html",
+    "Mobile.dc.html"
+  ],
+  "notes": {}
+}

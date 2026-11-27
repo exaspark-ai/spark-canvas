@@ -1,0 +1,6 @@
+interface:
+  display_name: "Spark Canvas Designs"
+  short_description: "Design and prototype screens on a local HTML canvas"
+  default_prompt: "Use $design-canvas to add a screen to this canvas that reuses the components and styles already there."
+policy:
+  allow_implicit_invocation: true

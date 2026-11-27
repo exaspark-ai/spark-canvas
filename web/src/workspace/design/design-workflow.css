@@ -1,0 +1,5 @@
+.spark-design-workflow { width:100%; box-sizing:border-box; padding:10px 14px; border:1px solid var(--spark-border); border-radius:14px; color:var(--spark-text); background:var(--spark-bg-base); box-shadow:0 8px 32px #0002; display:flex; align-items:center; flex-wrap:wrap; gap:10px; font-size:12px; }
+.spark-design-workflow p { flex-basis:100%; margin:0; font-size:12px; white-space:pre-wrap; max-height:160px; overflow:auto; }
+.spark-design-workflow button { border:0; border-radius:8px; padding:9px 12px; background:var(--spark-text); color:var(--spark-bg-base); cursor:pointer; }
+.spark-design-workflow button:disabled { opacity:.5; cursor:wait; }
+.spark-design-workflow button:focus-visible { outline:2px solid var(--spark-accent,#6658ff); outline-offset:3px; }

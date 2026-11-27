@@ -1,0 +1,119 @@
+/* The frame: a 52px top bar and a 52px rail on the ground, the work in one card beside them (theme.css holds the
+   tokens). The top bar holds the ring and name, the open canvases as pills, then the canvas, branch, refresh and Export;
+   the rail holds Projects, Canvas, Design systems, Git changes and Settings. */
+*{box-sizing:border-box}
+html,body,#root{width:100%;height:100%;margin:0}
+body{background:var(--sc-frame);color:var(--sc-text)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible{outline:2px solid var(--sc-text-3);outline-offset:2px}
+
+.canvas-app{height:100%;display:flex;flex-direction:column;background:var(--sc-frame);color:var(--sc-text);font-size:13px}
+.canvas-body{flex:1;min-height:0;display:flex}
+.canvas-content{position:relative;flex:1;min-width:0;min-height:0}
+.canvas-error{padding:24px;white-space:pre-wrap}
+.canvas-error button{display:block;margin-top:16px}
+
+.spark-loading-icon { animation: spark-loading-spin 1s linear infinite; }
+@keyframes spark-loading-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spark-loading-icon { animation: none; } }
+
+/* Top bar. */
+.canvas-header{position:relative;z-index:30;flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 12px 0 16px}
+.canvas-header>div,.canvas-header nav{display:flex;align-items:center;gap:4px;min-width:0}
+.canvas-header>div:first-child{flex:1 1 0;flex-wrap:nowrap}
+.canvas-header>div:first-child>:not(.canvas-tabs){flex:none}
+.canvas-header nav{flex:none;gap:8px}
+.canvas-header button{border:0;background:transparent;color:inherit;padding:0}
+.canvas-header .canvas-home-trigger,.canvas-header .cloud-home{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 10px 0 4px;border-radius:999px;color:var(--sc-text);text-decoration:none;white-space:nowrap}
+.canvas-header .canvas-home-trigger:hover,.canvas-header .cloud-home:hover{background:var(--sc-fill)}
+.canvas-header .canvas-home-trigger strong,.canvas-header .cloud-home strong{font-size:13px;font-weight:600;letter-spacing:-0.035em}
+.canvas-header .canvas-home-trigger[aria-current=page]{background:transparent}
+.canvas-header .spark-mark{flex:none;display:block}
+.canvas-header .canvas-project-name{max-width:35vw;overflow:hidden;color:var(--sc-text-2);text-overflow:ellipsis;white-space:nowrap}
+.canvas-header .canvas-project-name::before{content:"/";margin:0 10px 0 2px;color:var(--sc-text-3)}
+.canvas-header .canvas-offline{color:var(--sc-text-3);font-size:12px;white-space:nowrap}
+
+/* Pills on the right: the canvas switcher, the branch (opens Git changes), refresh and Export. */
+.canvas-binding-switcher{position:relative;display:flex;align-items:center;gap:6px}
+.canvas-binding-switcher select{appearance:none;-webkit-appearance:none;max-width:220px;min-width:80px;height:32px;padding:0 30px 0 12px;border:0;border-radius:999px;background:var(--sc-fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6l6 -6'/%3E%3C/svg%3E") no-repeat right 11px center;color:var(--sc-text-2);font-size:12.5px;font-weight:500;cursor:pointer}
+.canvas-binding-switcher select:hover{background-color:var(--sc-fill-2);color:var(--sc-text)}
+.canvas-binding-switcher select:focus-visible{outline:2px solid var(--sc-text-3);outline-offset:2px}
+.canvas-binding-switcher select option{background:var(--sc-base);color:var(--sc-text)}
+.canvas-header .canvas-binding-switcher>span{color:var(--sc-text-3);font-size:12px;white-space:nowrap}
+.canvas-header .canvas-branch{display:inline-flex;align-items:center;gap:6px;max-width:22vw;height:32px;padding:0 12px 0 10px;border-radius:999px;background:var(--sc-fill);color:var(--sc-text);font-size:12.5px;font-weight:500;white-space:nowrap}
+.canvas-header .canvas-branch svg{flex:none;color:var(--sc-text-3)}
+.canvas-header .canvas-branch span{overflow:hidden;text-overflow:ellipsis}
+.canvas-header .canvas-branch:hover{background:var(--sc-fill-2)}
+.canvas-header .canvas-reload{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:999px;color:var(--sc-text-2)}
+.canvas-header .canvas-reload:hover{background:var(--sc-fill-2);color:var(--sc-text)}
+.canvas-export{position:relative}
+.canvas-export>summary{display:inline-flex;align-items:center;height:32px;padding:0 16px;border-radius:999px;background:var(--sc-ink);color:var(--sc-ink-fg);font-size:12.5px;font-weight:600;list-style:none;cursor:pointer;user-select:none}
+.canvas-export>summary::-webkit-details-marker{display:none}
+.canvas-export>summary:hover{background:var(--sc-ink-hover)}
+.canvas-export>summary:focus-visible{outline:2px solid var(--sc-text-3);outline-offset:2px}
+.canvas-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:100;display:flex;flex-direction:column;gap:2px;min-width:220px;padding:6px;border-radius:18px;background:var(--sc-pop);-webkit-backdrop-filter:var(--sc-blur);backdrop-filter:var(--sc-blur);box-shadow:var(--sc-glass)}
+.canvas-header .canvas-menu button{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:10px;color:var(--sc-text);font-size:13px;font-weight:500;text-align:left;white-space:nowrap}
+.canvas-header .canvas-menu button svg{flex:none;color:var(--sc-text-3)}
+.canvas-header .canvas-menu button:hover{background:var(--sc-fill)}
+.canvas-header .canvas-switch-error{position:absolute;top:calc(100% + 8px);left:0;z-index:90;width:max-content;max-width:min(440px,80vw);padding:10px 14px;border-radius:12px;background:var(--sc-bad-soft);color:var(--sc-bad-fg);white-space:normal;overflow-wrap:anywhere;-webkit-backdrop-filter:var(--sc-blur);backdrop-filter:var(--sc-blur)}
+
+/* The hosted canvas keeps Canvas and Design systems in the top bar as a segmented control, and Settings as a pill. */
+.canvas-header .canvas-view-switch{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--sc-fill)}
+.canvas-header .canvas-view-switch button{height:26px;padding:0 12px;border-radius:999px;color:var(--sc-text-2);font-size:12.5px;font-weight:500;white-space:nowrap}
+.canvas-header .canvas-view-switch button:hover{color:var(--sc-text)}
+.canvas-header .canvas-view-switch button[aria-pressed=true]{background:var(--sc-seg-on);color:var(--sc-text);box-shadow:var(--sc-seg-on-shadow)}
+.canvas-header .canvas-settings-trigger{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:999px;background:var(--sc-fill);color:var(--sc-text-2);font-size:12.5px;font-weight:500}
+.canvas-header .canvas-settings-trigger:hover{background:var(--sc-fill-2);color:var(--sc-text)}
+
+/* Open canvases as pills (CanvasTabs.tsx): the shown one filled, its close always there, the others' on hover. */
+.canvas-tabs{position:relative;display:flex;align-items:center;gap:4px;min-width:0;flex:0 1 auto}
+.canvas-tabs::before{content:"/";flex:none;margin:0 4px 0 2px;color:var(--sc-text-3);font-size:14px}
+.canvas-tablist{display:flex;align-items:center;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.canvas-tablist::-webkit-scrollbar{display:none}
+.canvas-header .canvas-tab{position:relative;display:flex;align-items:center;gap:8px;flex:0 1 auto;width:max-content;max-width:220px;min-width:72px;height:32px;padding:0 6px 0 8px;border-radius:999px;color:var(--sc-text-2);cursor:pointer;user-select:none}
+.canvas-header .canvas-tab:hover{background:var(--sc-fill);color:var(--sc-text)}
+.canvas-header .canvas-tab[aria-selected=true]{background:var(--sc-fill-2);color:var(--sc-text)}
+.canvas-header .canvas-tab:focus-visible{outline:2px solid var(--sc-text-3);outline-offset:-2px}
+.canvas-header .canvas-tab[data-dragging]{opacity:.45}
+.canvas-header .canvas-tab[data-drop]::before{content:"";position:absolute;top:6px;bottom:6px;width:2px;border-radius:1px;background:var(--sc-accent)}
+.canvas-header .canvas-tab[data-drop=before]::before{left:-2px}.canvas-header .canvas-tab[data-drop=after]::before{right:-2px}
+.canvas-header .canvas-tab-label{flex:1;min-width:0;overflow:hidden;color:inherit;font-size:13px;font-weight:500;text-overflow:ellipsis;white-space:nowrap}
+.canvas-header .canvas-tab .canvas-tab-close{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:999px;color:var(--sc-text-3);opacity:0}
+.canvas-header .canvas-tab:hover .canvas-tab-close,.canvas-header .canvas-tab[aria-selected=true] .canvas-tab-close,.canvas-header .canvas-tab:focus-within .canvas-tab-close{opacity:1}
+.canvas-header .canvas-tab .canvas-tab-close:hover{background:var(--sc-fill-2);color:var(--sc-text)}
+.canvas-header .canvas-tab-new{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:999px;color:var(--sc-text-3)}
+.canvas-header .canvas-tab-new:hover{background:var(--sc-fill-2);color:var(--sc-text)}
+.canvas-tabs .canvas-switch-error{cursor:pointer}
+
+/* Rail. */
+.canvas-rail{flex:0 0 52px;display:flex;flex-direction:column;align-items:center;gap:20px;padding:0 0 12px;color:var(--sc-text-3)}
+.canvas-rail>div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.canvas-rail .canvas-rail-foot{margin-top:auto}
+.canvas-rail button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--sc-text-3)}
+.canvas-rail button:hover:not(:disabled){background:var(--sc-fill);color:var(--sc-text-2)}
+.canvas-rail button[aria-current=page],.canvas-rail button[aria-expanded=true]{background:var(--sc-fill-2);color:var(--sc-text)}
+.canvas-rail button:disabled{opacity:.4}
+
+/* The card: the project list and the design systems sit in it; the canvas draws its own card beside the inspector. */
+.canvas-body>.canvas-content,.canvas-app>.canvas-content{margin:0 8px 8px 0;border-radius:16px;background:var(--sc-base);overflow:hidden;isolation:isolate}
+.canvas-app[data-view=canvas] .canvas-body>.canvas-content{margin:0;border-radius:0;background:transparent}
+.canvas-app>.canvas-content{margin-left:8px}
+.canvas-content>p[role=status]{margin:24px;color:var(--sc-text-3)}
+
+@media (max-width:850px){
+  .canvas-header .canvas-home-trigger strong,.canvas-header .cloud-home strong{display:none}
+  .canvas-header .canvas-branch{display:none}
+  .canvas-header{padding:0 8px 0 6px}
+  .canvas-header nav{gap:4px}
+}
+@media (max-width:600px){
+  .canvas-binding-switcher select{max-width:34vw}
+  .canvas-header .canvas-project-name{max-width:40vw}
+  .canvas-header .canvas-tab{max-width:140px;min-width:60px}
+  .canvas-rail{flex-basis:44px;gap:12px}
+  .canvas-rail button{width:32px;height:32px}
+}
+.canvas-header .canvas-tab .spark-identicon{flex:none;border-radius:5px}
+.canvas-header .canvas-reload[aria-pressed=true]{background:var(--sc-fill-2);color:var(--sc-text)}

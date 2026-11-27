@@ -1,0 +1,4 @@
+.spark-dc-tooltip-anchor { display:inline-flex; flex:none; }
+.spark-dc-tooltip { z-index:3000; max-width:min(300px,calc(100vw - 16px)); padding:8px 11px; border:0; border-radius:8px; background:rgba(24,24,27,.94); color:#fafafa; box-shadow:0 8px 24px -8px rgba(0,0,0,.5); font:500 12px/1.4 var(--sc-font),BlinkMacSystemFont,"Segoe UI",sans-serif; white-space:normal; overflow-wrap:anywhere; pointer-events:none; user-select:none; }
+.spark-dc-tooltip-title { display:flex; align-items:center; gap:16px; font-weight:500; }
+.spark-dc-tooltip-title kbd { margin-left:auto; color:rgba(250,250,250,.55); font-family:inherit; font-size:11px; line-height:1.4; }

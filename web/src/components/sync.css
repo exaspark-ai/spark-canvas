@@ -1,0 +1,38 @@
+/* Syncing is silent; this notice is the rare moment a person must act. */
+.canvas-sync-notice{position:absolute;left:50%;bottom:88px;z-index:40;display:flex;gap:14px;align-items:flex-start;width:min(500px,calc(100% - 32px));padding:16px 16px 16px 18px;border-radius:18px;transform:translateX(-50%);background:var(--sc-pop);border:1px solid var(--sc-pop-stroke);box-shadow:var(--sc-float-shadow);backdrop-filter:blur(var(--sc-blur,18px))}
+.canvas-sync-notice>.canvas-sync-icon{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--sc-well);color:var(--sc-text-2)}
+.canvas-sync-notice>div{display:grid;gap:4px;min-width:0;flex:1}
+.canvas-sync-notice strong{font:600 14px/1.35 var(--sc-font);color:var(--sc-text)}
+.canvas-sync-notice p{margin:0;font:400 13px/1.45 var(--sc-font);color:var(--sc-text-2)}
+.canvas-sync-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.canvas-sync-actions button{height:32px;padding:0 14px;border-radius:999px;background:var(--sc-fill);color:var(--sc-text);font:500 13px/1 var(--sc-font)}
+.canvas-sync-actions button:hover{background:var(--sc-fill-2)}
+.canvas-sync-actions button.is-primary{background:var(--sc-ink);color:var(--sc-ink-fg)}
+.canvas-sync-actions button.is-primary:hover{background:var(--sc-ink-hover)}
+.canvas-sync-actions button.is-quiet{background:transparent;color:var(--sc-text-2)}
+.canvas-sync-actions button:disabled{opacity:.55;cursor:default}
+.canvas-sync-actions button:focus-visible,.canvas-sync-close:focus-visible,.canvas-history button:focus-visible{outline:2px solid var(--sc-accent);outline-offset:2px}
+.canvas-sync-close{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:999px;color:var(--sc-text-3)}
+.canvas-sync-close:hover{background:var(--sc-fill-2);color:var(--sc-text)}
+.canvas-sync-error{color:var(--sc-bad)!important}
+/* History: the canvas's changes by time, opened from the rail. */
+.canvas-history{position:absolute;top:12px;right:12px;bottom:12px;z-index:35;display:flex;flex-direction:column;width:min(340px,calc(100% - 24px));padding:12px 8px;border-radius:20px;background:var(--sc-pop);border:1px solid var(--sc-pop-stroke);box-shadow:var(--sc-float-shadow);backdrop-filter:blur(var(--sc-blur,18px))}
+.canvas-history>header{display:flex;align-items:center;gap:8px;padding:2px 6px 8px 10px}
+.canvas-history>header h2{flex:1;margin:0;font:600 15px/22px var(--sc-font);color:var(--sc-text)}
+.canvas-history-list{flex:1;overflow:auto;padding:0 2px}
+.canvas-history-day{margin:12px 10px 4px;font:600 11px/16px var(--sc-font);letter-spacing:.02em;text-transform:uppercase;color:var(--sc-text-3)}
+.canvas-history-entry{display:flex;gap:10px;width:100%;padding:9px 10px;border-radius:12px;text-align:left;color:var(--sc-text)}
+.canvas-history-entry:hover,.canvas-history-entry[aria-expanded=true]{background:var(--sc-fill)}
+.canvas-history-entry time{flex:none;width:40px;font:500 12px/18px var(--sc-font);color:var(--sc-text-3);font-variant-numeric:tabular-nums}
+.canvas-history-entry span{display:grid;gap:2px;min-width:0}
+.canvas-history-entry b{font:600 13px/18px var(--sc-font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.canvas-history-entry small{font:400 12px/17px var(--sc-font);color:var(--sc-text-2)}
+.canvas-history-board{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 60px;font:400 13px/18px var(--sc-font);color:var(--sc-text)}
+.canvas-history-board>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.canvas-history-board button{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;background:var(--sc-fill);font:500 12px/1 var(--sc-font);color:var(--sc-text)}
+.canvas-history-board button:hover{background:var(--sc-fill-2)}
+.canvas-history-board button:disabled{opacity:.55;cursor:default}
+.canvas-history-empty{margin:24px 12px;font:400 13px/1.5 var(--sc-font);color:var(--sc-text-2)}
+/* The app's buttons carry no frame of their own here: the shapes come from the fills above. */
+.canvas-sync-actions button,.canvas-sync-close,.canvas-history-entry,.canvas-history-board button{border:0;font-family:var(--sc-font);cursor:pointer}
+.canvas-sync-close,.canvas-history-entry{background:transparent}

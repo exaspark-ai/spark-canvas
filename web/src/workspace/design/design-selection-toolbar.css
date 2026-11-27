@@ -1,0 +1,144 @@
+.spark-design-editor .spark-dc-selection-toolbar {
+  --spark-dc-strip-bg: var(--sc-pop);
+  --spark-dc-strip-fg: var(--sc-text);
+  --spark-dc-strip-muted: var(--sc-text-2);
+  --spark-dc-strip-line: transparent;
+  position: absolute;
+  z-index: 40;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  color: var(--spark-dc-strip-fg);
+  font: 500 12.5px/1.4 var(--sc-font);
+  user-select: none;
+  pointer-events: auto;
+}
+.spark-design-editor .spark-dc-selection-strip {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  min-height: 38px;
+  padding: 4px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--spark-dc-strip-bg);
+  -webkit-backdrop-filter: var(--sc-blur);
+  backdrop-filter: var(--sc-blur);
+  box-shadow: var(--sc-float-shadow);
+}
+.spark-design-editor .spark-dc-selection-toolbar button {
+  appearance: none;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.spark-design-editor .spark-dc-selection-tool {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: 5px;
+  height: 28px;
+  min-width: 28px;
+  padding: 4px;
+  border-radius: 5px;
+}
+.spark-design-editor .spark-dc-selection-tool > svg { width: 18px; height: 18px; flex-shrink: 0; stroke-width: 1.7; }
+.spark-design-editor .spark-dc-selection-toolbar button:hover,
+.spark-design-editor .spark-dc-selection-toolbar button[aria-expanded="true"],
+.spark-design-editor .spark-dc-selection-toolbar button[aria-pressed="true"] { background-color: var(--sc-fill-2); }
+.spark-design-editor .spark-dc-selection-toolbar button:disabled { opacity: .38; cursor: not-allowed; }
+.spark-design-editor .spark-dc-selection-toolbar button:focus-visible,
+.spark-design-editor .spark-dc-selection-toolbar input:focus-visible,
+.spark-design-editor .spark-dc-selection-toolbar select:focus-visible { outline: 2px solid var(--sc-text-3); outline-offset: 2px; }
+.spark-design-editor .spark-dc-selection-toolbar .spark-dc-selection-font {
+  max-width: 180px;
+  min-width: 108px;
+  padding: 3px 6px;
+  border: 1px solid var(--spark-dc-strip-line);
+  border-radius: 5px;
+  font-size: 12px;
+}
+.spark-design-editor .spark-dc-selection-font > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spark-design-editor .spark-dc-selection-font > svg { flex-shrink: 0; color: var(--spark-dc-strip-muted); }
+.spark-design-editor .spark-dc-selection-font > svg:last-child { width: 14px; height: 14px; margin-left: auto; }
+.spark-design-editor .spark-dc-selection-note-size { font-size: 12px; padding: 3px 5px; }
+.spark-design-editor .spark-dc-selection-divider { width: 1px; height: 18px; margin: 0 3px; background: var(--spark-dc-strip-line); flex-shrink: 0; }
+.spark-design-editor .spark-dc-selection-swatch { display: block; width: 18px; height: 18px; border: 0; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, 0.3); }
+.spark-design-editor .spark-dc-selection-swatch.is-empty { background: linear-gradient(135deg, transparent 46%, #d47b7b 47%, #d47b7b 53%, transparent 54%); }
+.spark-design-editor .spark-dc-selection-stroke { width: 18px; border-top: 2px solid; transform: rotate(-35deg); }
+.spark-design-editor .spark-dc-selection-popover {
+  box-sizing: border-box;
+  position: fixed;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 244px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+  overflow: auto;
+  padding: 10px;
+  border: 1px solid var(--spark-dc-strip-line);
+  border-radius: 9px;
+  background: var(--spark-dc-strip-bg);
+  box-shadow: var(--sc-glass); -webkit-backdrop-filter: var(--sc-blur); backdrop-filter: var(--sc-blur);
+  color-scheme: dark;
+}
+.spark-design-editor .spark-dc-selection-popover-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 550; }
+.spark-design-editor .spark-dc-selection-popover-heading button { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 4px; color: var(--spark-dc-strip-muted); }
+.spark-design-editor .spark-dc-selection-field { display: flex; min-width: 0; flex-direction: column; gap: 5px; }
+.spark-design-editor .spark-dc-selection-field > span:first-child { color: var(--spark-dc-strip-muted); font-size: 11px; }
+.spark-design-editor .spark-dc-selection-field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.spark-design-editor .spark-dc-selection-input { display: flex; align-items: center; min-width: 0; background: var(--sc-fill); border: 0; border-radius: 10px; }
+.spark-design-editor .spark-dc-selection-input > span { padding-right: 8px; font-size: 11px; color: var(--spark-dc-strip-muted); }
+.spark-design-editor .spark-dc-selection-toolbar input:not([type="color"]), .spark-design-editor .spark-dc-selection-toolbar select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 28px;
+  min-width: 0;
+  padding: 4px 7px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--spark-dc-strip-fg);
+  font: inherit;
+  background: transparent;
+}
+.spark-design-editor .spark-dc-selection-toolbar select { border: 1px solid var(--spark-dc-strip-line); background: var(--spark-dc-strip-bg); }
+.spark-design-editor .spark-dc-selection-choices { display: flex; align-items: stretch; gap: 3px; padding: 3px; border: 1px solid var(--spark-dc-strip-line); border-radius: 7px; }
+.spark-design-editor .spark-dc-selection-choices button { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; height: 26px; padding: 3px; border-radius: 4px; font-size: 11px; }
+.spark-design-editor .spark-dc-selection-choices button[aria-pressed="true"] { background: var(--sc-seg-on); box-shadow: var(--sc-seg-on-shadow); }
+.spark-design-editor .spark-dc-selection-color-editor { display: flex; flex-direction: column; gap: 10px; }
+.spark-design-editor .spark-dc-selection-color-custom { display: flex; align-items: flex-end; gap: 9px; }
+.spark-design-editor .spark-dc-selection-color-custom > label { flex: 1; }
+.spark-design-editor .spark-dc-selection-color-custom > input[type="color"] { appearance: none; width: 32px; height: 32px; padding: 0; border: 1px solid var(--spark-dc-strip-line); border-radius: 6px; overflow: hidden; background: none; cursor: pointer; }
+.spark-design-editor .spark-dc-selection-color-custom > input[type="color"]::-webkit-color-swatch-wrapper { padding: 2px; }
+.spark-design-editor .spark-dc-selection-color-custom > input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 3px; }
+.spark-design-editor .spark-dc-selection-palette { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.spark-design-editor .spark-dc-selection-palette > button { width: 100%; aspect-ratio: 1; border: 0; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, 0.25); border-radius: 7px; }
+.spark-design-editor .spark-dc-selection-palette > button[aria-pressed="true"] { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+.spark-design-editor .spark-dc-selection-toolbar .spark-dc-selection-clear { display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; padding: 6px; border-radius: 6px; font-size: 12px; }
+.spark-design-editor .spark-dc-selection-popover-align { width: 210px; }
+@media (pointer: coarse) { .spark-design-editor .spark-dc-selection-tool { min-width: 40px; height: 40px; } .spark-design-editor .spark-dc-selection-toolbar .spark-dc-selection-font { height: 40px; } }
+@media (max-width: 600px) { .spark-design-editor .spark-dc-selection-toolbar .spark-dc-selection-font { min-width: 105px; max-width: 145px; font-size: 12px; } .spark-design-editor .spark-dc-selection-divider { margin: 0 1px; } }
+
+.spark-dc-selection-choices > .spark-dc-tooltip-anchor { flex:1 1 0; min-width:0; }
+
+/* Calm: the strip is one glass pill; its buttons are round, the pressed one filled. */
+.spark-design-editor .spark-dc-selection-toolbar button { border-radius: 999px; }
+/* Ask Codex first with its label, then font, size, bold, colour, alignment and more; 32px round controls. */
+.spark-design-editor .spark-dc-selection-strip { min-height: 40px; padding: 4px; gap: 2px; }
+.spark-design-editor .spark-dc-selection-tool { height: 32px; min-width: 32px; padding: 0 8px; border-radius: 999px; color: var(--sc-text-2); }
+.spark-design-editor .spark-dc-selection-tool:hover:not(:disabled) { background: var(--sc-fill-2); color: var(--sc-text); }
+.spark-design-editor .spark-dc-selection-tool > svg { width: 16px; height: 16px; }
+.spark-design-editor .spark-dc-selection-ask { gap: 6px; padding: 0 10px 0 8px; }
+.spark-design-editor .spark-dc-selection-ask > span, .spark-design-editor .spark-dc-selection-size > span { color: var(--sc-text); font-weight: 500; }
+.spark-design-editor .spark-dc-selection-gap { width: 4px; flex: none; }
+.spark-design-editor .spark-dc-selection-toolbar .spark-dc-selection-font { min-width: 0; max-width: 140px; width: auto; height: 32px; gap: 4px; padding: 0 8px 0 10px; border: 0; background: transparent; }
+.spark-design-editor .spark-dc-selection-font > span { color: var(--sc-text); font-weight: 500; }
+.spark-design-editor .spark-dc-selection-size { min-width: 40px; font-variant-numeric: tabular-nums; }
+.spark-design-editor .spark-dc-selection-toolbar button[aria-pressed="true"] { background: var(--sc-fill-2); color: var(--sc-text); }

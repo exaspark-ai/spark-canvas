@@ -1,0 +1,7 @@
+.spark-dc-find{position:absolute;top:calc(var(--spark-dc-bar,48px) + 8px);right:14px;z-index:50;display:flex;align-items:center;gap:4px;box-sizing:border-box;width:320px;max-width:calc(100% - 24px);padding:5px;background:var(--sc-pop);-webkit-backdrop-filter:var(--sc-blur);backdrop-filter:var(--sc-blur);border:0;border-radius:999px;box-shadow:var(--sc-glass);color:var(--spark-dc-text)}
+.spark-design-editor .spark-dc-find input{flex:1 1 0;min-width:0;height:30px;padding:0 8px}
+.spark-dc-find-count{min-width:3.5em;text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--spark-dc-muted);font-size:11px}
+.spark-dc-find-spoken{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.spark-dc-find button{flex:none;width:28px;height:28px;border-radius:5px;color:var(--spark-dc-muted)}
+.spark-dc-find button:hover:not(:disabled){background:var(--spark-dc-hover);color:var(--spark-dc-text)}
+@media(pointer:coarse){.spark-design-editor .spark-dc-find input{height:40px}.spark-dc-find button{width:36px;height:36px}}

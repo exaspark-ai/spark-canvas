@@ -1,0 +1,27 @@
+.spark-design-editor{--spark-dc-warn:var(--sc-bad);--spark-dc-warn-bg:var(--sc-bad-soft)}
+html[data-theme="light"] .spark-design-editor{--spark-dc-warn:var(--sc-bad);--spark-dc-warn-bg:var(--sc-bad-soft)}
+.spark-dc-view-tools .spark-dc-error-pill{gap:5px;color:var(--spark-dc-warn);font-weight:600}
+.spark-dc-view-tools .spark-dc-error-pill svg{width:16px;height:16px}
+.spark-dc-error-popover{position:absolute;right:12px;top:59px;z-index:60;width:min(380px,calc(100% - 24px));max-height:min(60%,460px);overflow:auto;padding:5px;background:var(--spark-dc-popover);border:1px solid var(--spark-dc-line);border-radius:9px;box-shadow:0 8px 30px #0004;color:var(--spark-dc-text)}
+.spark-dc-error-popover ul{list-style:none;margin:0;padding:0}
+.spark-dc-error-popover li{display:flex;flex-direction:column;gap:3px;padding:6px 9px 8px}
+.spark-dc-error-popover li+li{border-top:1px solid var(--spark-dc-line)}
+.spark-dc-error-popover code,.spark-dc-error-notice code{font:11px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.spark-dc-error-popover code{color:var(--spark-dc-warn)}
+.spark-dc-error-popover .spark-dc-error-artboard{justify-content:flex-start;padding:2px 0;font-weight:600;text-align:left}
+.spark-dc-error-popover .spark-dc-error-artboard:hover{text-decoration:underline}
+.spark-dc-error-popover .spark-dc-error-ask{display:flex;width:100%;min-height:32px;margin-top:3px;border:1px solid var(--spark-dc-line);border-radius:6px}
+.spark-dc-error-popover .spark-dc-error-ask:hover:not(:disabled){background:var(--spark-dc-hover)}
+.spark-dc-board-content .spark-dc-error-notice,.spark-dc-board-content .spark-dc-error-chip{position:absolute;left:0;bottom:0;z-index:4;transform:scale(calc(1 / var(--spark-dc-scale,1)));transform-origin:0 100%}
+.spark-dc-error-notice{width:calc(100% * var(--spark-dc-scale,1));max-height:calc(45% * var(--spark-dc-scale,1));overflow:auto;padding:8px 10px;background:#421f20f0;color:#ffd6d6;font-size:12px;line-height:1.4;text-align:left}
+.spark-dc-error-notice ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
+.spark-dc-error-notice-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.spark-dc-error-notice-head strong{flex:1 1 auto;min-width:0;white-space:nowrap}
+.spark-dc-error-notice-head button{padding:2px 7px;white-space:nowrap;border:1px solid #ffd6d680;border-radius:4px;color:#ffd6d6;font-size:11px}
+.spark-dc-error-notice-head button:hover:not(:disabled){background:#ffd6d622}
+.spark-dc-error-chip{width:26px;height:26px;margin:6px;border-radius:50%;background:#421f20f0;color:#ffd6d6;box-shadow:0 1px 4px #0006}
+
+/* Calm: the error list is a glass popover; asking Codex to fix is the one ink button. */
+.spark-dc-error-popover{right:14px;top:calc(var(--spark-dc-bar,58px) + 8px);padding:6px;border:0!important;border-radius:18px;background:var(--sc-pop);-webkit-backdrop-filter:var(--sc-blur);backdrop-filter:var(--sc-blur);box-shadow:var(--sc-glass)}
+.spark-dc-error-popover .spark-dc-error-ask{height:36px;border:0;border-radius:10px;background:var(--sc-ink);color:var(--sc-ink-fg);font-weight:600}
+.spark-dc-error-popover .spark-dc-error-ask:hover:not(:disabled){background:var(--sc-ink-hover)}

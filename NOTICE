@@ -1,0 +1,11 @@
+Spark Canvas
+Copyright 2026 Spark Canvas contributors.
+
+Third-party dependencies retain their own copyright notices and licenses.
+See THIRD_PARTY_NOTICES.md and dependency distributions.
+
+ExaSpark and the ExaSpark ring logo are marks of ExaSpark. The Apache License 2.0
+does not grant permission to use them (Section 6), except as required for reasonable
+and customary use in describing the origin of the Work and reproducing this NOTICE.
+A fork or redistribution must replace the ring in the app icon, the favicon and the
+top bar with its own mark and must not present itself as an ExaSpark product.

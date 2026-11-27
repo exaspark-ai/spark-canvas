@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question
+    url: https://github.com/exaspark-ai/spark-canvas/discussions/new?category=q-a
+    about: Get help with installing or using Spark Canvas.
+  - name: Suggest an idea
+    url: https://github.com/exaspark-ai/spark-canvas/discussions/new?category=ideas
+    about: Share a feature idea or an improvement before it becomes an issue.
+  - name: Report a security vulnerability
+    url: https://github.com/exaspark-ai/spark-canvas/security/advisories/new
+    about: Report vulnerabilities privately instead of opening an issue.

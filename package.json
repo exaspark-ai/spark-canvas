@@ -59,7 +59,7 @@
     "linkedom": "0.16.11",
     "tsx": "4.23.0",
     "typescript": "5.9.3",
-    "vite": "6.4.3"
+    "vite": "6.4.6"
   },
   "license": "Apache-2.0",
   "files": [

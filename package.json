@@ -56,7 +56,7 @@
     "@vitejs/plugin-react": "4.7.0",
     "electron": "45.2.3",
     "fake-indexeddb": "6.2.5",
-    "linkedom": "0.16.11",
+    "linkedom": "0.18.15",
     "tsx": "4.23.0",
     "typescript": "5.9.3",
     "vite": "6.4.3"
